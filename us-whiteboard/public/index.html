@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Us. | A Shared Space</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fffdf9;      /* Warm Cream */
+            --ink: #4a403a;     /* Soft Espresso */
+            --accent: #ffb7b2;  /* Pastel Pink */
+            --success: #b2dbbf; /* Sage Green */
+            --ui-bg: #ffffff;
+            --shadow: 0 8px 24px rgba(149, 157, 165, 0.1);
+        }
+
+        body { 
+            margin: 0; overflow: hidden; background: var(--bg); 
+            font-family: 'Quicksand', sans-serif; 
+            touch-action: none; /* Prevent zooming on mobile */
+        }
+
+        canvas { display: block; cursor: none; /* Custom cursor handling */ }
+
+        /* --- UI: Floating Island --- */
+        #ui-island {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            background: var(--ui-bg); padding: 8px 12px; border-radius: 50px;
+            box-shadow: var(--shadow); display: flex; align-items: center; gap: 12px;
+            z-index: 100; transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .logo { font-weight: 700; color: var(--accent); letter-spacing: -0.5px; padding: 0 10px; }
+        
+        .color-dot {
+            width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent;
+            cursor: pointer; transition: transform 0.2s;
+        }
+        .color-dot:hover { transform: scale(1.2); }
+        .color-dot.active { border-color: var(--ink); transform: scale(1.1); }
+
+        .action-btn {
+            background: none; border: none; font-family: inherit; font-weight: 600;
+            color: #aaa; cursor: pointer; padding: 8px 16px; border-radius: 20px;
+            font-size: 14px; transition: all 0.2s;
+        }
+        .action-btn:hover { background: #f7f7f7; color: var(--ink); }
+        .save-btn { color: var(--success); }
+        .save-btn:hover { background: #eefdf3; color: #2e7d32; }
+
+        /* --- Partner Cursor & Heartbeat --- */
+        .partner-cursor {
+            position: absolute; pointer-events: none; top: 0; left: 0;
+            transition: transform 0.12s linear; z-index: 50;
+            display: flex; flex-direction: column; align-items: center;
+        }
+        
+        .cursor-avatar {
+            width: 32px; height: 32px; background: var(--accent); color: white;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-weight: bold; font-size: 14px; border: 2px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* The Pulse Animation */
+        .cursor-avatar.pulse {
+            animation: heartbeat 2s infinite ease-in-out;
+        }
+        @keyframes heartbeat {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 183, 178, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(255, 183, 178, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 183, 178, 0); }
+        }
+
+        .cursor-label {
+            background: var(--ink); color: white; padding: 2px 8px; border-radius: 10px;
+            font-size: 10px; margin-top: 4px; opacity: 0.8; white-space: nowrap;
+        }
+
+        /* --- Login Modal --- */
+        #login-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 253, 249, 0.95); z-index: 200;
+            display: flex; align-items: center; justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        .modal-card {
+            background: white; padding: 40px; border-radius: 30px;
+            box-shadow: var(--shadow); text-align: center; max-width: 300px;
+        }
+        input {
+            width: 100%; padding: 12px; margin: 20px 0; border: 2px solid #eee;
+            border-radius: 12px; font-family: inherit; font-size: 16px; outline: none;
+            box-sizing: border-box; text-align: center;
+        }
+        input:focus { border-color: var(--accent); }
+        .join-btn {
+            background: var(--accent); color: white; border: none; padding: 12px 30px;
+            border-radius: 50px; font-size: 16px; font-weight: bold; cursor: pointer;
+            width: 100%; box-shadow: 0 4px 15px rgba(255, 183, 178, 0.4);
+            transition: transform 0.2s;
+        }
+        .join-btn:hover { transform: translateY(-2px); }
+
+        /* --- Tooltip --- */
+        #tooltip {
+            position: fixed; bottom: 30px; width: 100%; text-align: center;
+            color: #bbb; font-size: 13px; pointer-events: none; opacity: 0;
+            transition: opacity 1s;
+        }
+
+        /* --- Confetti --- */
+        .confetti {
+            position: absolute; width: 8px; height: 8px; border-radius: 2px;
+            animation: fall 3s linear forwards; pointer-events: none; z-index: 150;
+        }
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-modal">
+        <div class="modal-card">
+            <h2 style="color: var(--ink); margin:0;">Hi there.</h2>
+            <p style="color: #888; margin-top:5px; font-size:14px;">Ready to draw together?</p>
+            <input type="text" id="nickname-input" placeholder="Enter a nickname (e.g. Love)" maxlength="10">
+            <button class="join-btn" onclick="joinRoom()">Join Room</button>
+        </div>
+    </div>
+
+    <div id="ui-island">
+        <span class="logo">Us.</span>
+        <div style="width:1px; height:20px; background:#eee;"></div>
+        
+        <div class="color-dot active" style="background:#4a403a" onclick="setColor('#4a403a', this)"></div> <div class="color-dot" style="background:#ffb7b2" onclick="setColor('#ffb7b2', this)"></div> <div class="color-dot" style="background:#b2dbbf" onclick="setColor('#b2dbbf', this)"></div> <div class="color-dot" style="background:#a0c4ff" onclick="setColor('#a0c4ff', this)"></div> <div style="width:1px; height:20px; background:#eee;"></div>
+        
+        <button class="action-btn" onclick="clearBoard()">Clear</button>
+        <button class="action-btn save-btn" onclick="saveSnapshot()">Save ✨</button>
+    </div>
+
+    <div id="tooltip">Double-tap anywhere to send a Heart ❤️</div>
+    <canvas id="canvas"></canvas>
+
+<script>
+    // --- Config & State ---
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    
+    let myNickname = "Anon";
+    let myColor = "#4a403a";
+    let isConnected = false;
+    
+    // Helper to get room from URL
+    const params = new URLSearchParams(window.location.search);
+    const roomId = params.get('room') || 'default';
+    const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws';
+    const wsUrl = `${protocol}://${window.location.host}?room=${roomId}`;
+    let ws;
+
+    // --- Resize Logic ---
+    function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        // In a real app, we'd redraw the history here.
+        // For prototype, we just resize canvas to avoid distortion
+        canvas.width = width;
+        canvas.height = height;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // --- Interaction Logic ---
+    let isDrawing = false;
+    let lastX = 0; let lastY = 0;
+
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('touchstart', (e) => startDraw(e.touches[0]));
+    
+    canvas.addEventListener('mousemove', (e) => {
+        sendCursor(e.clientX, e.clientY);
+        if(isDrawing) draw(e.clientX, e.clientY);
+    });
+    canvas.addEventListener('touchmove', (e) => {
+        e.preventDefault(); // Stop scrolling
+        sendCursor(e.touches[0].clientX, e.touches[0].clientY);
+        if(isDrawing) draw(e.touches[0].clientX, e.touches[0].clientY);
+    });
+
+    window.addEventListener('mouseup', endDraw);
+    window.addEventListener('touchend', endDraw);
+
+    // Double Tap for Heart
+    let lastTap = 0;
+    canvas.addEventListener('touchend', handleDoubleTap);
+    canvas.addEventListener('click', handleDoubleTap); // for desktop testing
+
+    function handleDoubleTap(e) {
+        const currentTime = new Date().getTime();
+        const tapLength = currentTime - lastTap;
+        if (tapLength < 300 && tapLength > 0) {
+            // Double Tap Detected!
+            const x = e.clientX || (e.changedTouches ? e.changedTouches[0].clientX : 0);
+            const y = e.clientY || (e.changedTouches ? e.changedTouches[0].clientY : 0);
+            sendStamp(x, y);
+            e.preventDefault();
+        }
+        lastTap = currentTime;
+    }
+
+    function startDraw(e) {
+        if(!isConnected) return;
+        isDrawing = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+    }
+
+    function draw(x, y, color = myColor, emit = true) {
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(x, y);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+        ctx.closePath();
+
+        if (emit && ws.readyState === WebSocket.OPEN) {
+            ws.send(JSON.stringify({
+                type: 'DRAW',
+                x0: lastX / width, y0: lastY / height,
+                x1: x / width, y1: y / height,
+                color: myColor
+            }));
+        }
+        lastX = x;
+        lastY = y;
+    }
+
+    function endDraw() { isDrawing = false; }
+
+    function renderStamp(x, y) {
+        ctx.font = "30px Arial";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("❤️", x, y);
+        
+        // Add a little pop animation helper
+        createConfettiBurst(x, y, 5);
+    }
+
+    function sendStamp(x, y) {
+        renderStamp(x, y);
+        if (ws.readyState === WebSocket.OPEN) {
+            ws.send(JSON.stringify({
+                type: 'STAMP',
+                x: x / width,
+                y: y / height
+            }));
+        }
+    }
+
+    function sendCursor(x, y) {
+        if (!isConnected) return;
+        ws.send(JSON.stringify({
+            type: 'CURSOR',
+            x: x / width, y: y / height
+        }));
+    }
+
+    // --- Socket Logic ---
+    function joinRoom() {
+        const input = document.getElementById('nickname-input');
+        if(!input.value) return;
+        myNickname = input.value;
+        
+        // Hide Modal
+        document.getElementById('login-modal').style.display = 'none';
+        
+        // Init Socket
+        ws = new WebSocket(wsUrl);
+        
+        ws.onopen = () => {
+            isConnected = true;
+            // Send Join Info
+            ws.send(JSON.stringify({ type: 'JOIN', name: myNickname, color: myColor }));
+            
+            // Show Tooltip
+            const tt = document.getElementById('tooltip');
+            tt.style.opacity = 1;
+            setTimeout(() => tt.style.opacity = 0, 5000);
+        };
+
+        ws.onmessage = (event) => {
+            const msg = JSON.parse(event.data);
+
+            if (msg.type === 'INIT') {
+                msg.data.forEach(action => replayAction(action));
+            } else if (msg.type === 'DRAW') {
+                drawRemote(msg);
+            } else if (msg.type === 'STAMP') {
+                renderStamp(msg.x * width, msg.y * height);
+            } else if (msg.type === 'CURSOR') {
+                updatePartnerCursor(msg);
+            } else if (msg.type === 'CLEAR') {
+                ctx.clearRect(0,0,width,height);
+            } else if (msg.type === 'USER_LEFT') {
+                removePartnerCursor(msg.userId);
+            }
+        };
+    }
+
+    function replayAction(action) {
+        if (action.type === 'DRAW') {
+            drawRemote(action);
+        } else if (action.type === 'STAMP') {
+            renderStamp(action.x * width, action.y * height);
+        }
+    }
+
+    function drawRemote(msg) {
+        // We don't use the global lastX/Y here, strictly use coords in msg
+        ctx.beginPath();
+        ctx.moveTo(msg.x0 * width, msg.y0 * height);
+        ctx.lineTo(msg.x1 * width, msg.y1 * height);
+        ctx.strokeStyle = msg.color;
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+    }
+
+    // --- UX Helpers ---
+    function setColor(color, btn) {
+        myColor = color;
+        document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+        btn.classList.add('active');
+    }
+
+    function clearBoard() {
+        ctx.clearRect(0,0,width,height);
+        ws.send(JSON.stringify({type: 'CLEAR'}));
+    }
+
+    function saveSnapshot() {
+        const link = document.createElement('a');
+        link.download = `Us-Snapshot-${Date.now()}.png`;
+        link.href = canvas.toDataURL();
+        link.click();
+        
+        // Trigger Confetti
+        createConfettiBurst(width/2, height/2, 50);
+        
+        // Optional Chime (using AudioContext for zero assets)
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if(AudioContext) {
+            const audioCtx = new AudioContext();
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            oscillator.type = 'sine';
+            oscillator.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+            gainNode.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 1);
+            oscillator.start();
+            oscillator.stop(audioCtx.currentTime + 1);
+        }
+    }
+
+    // --- Partner Cursors ---
+    const partners = {};
+    function updatePartnerCursor(data) {
+        if (!partners[data.userId]) {
+            const el = document.createElement('div');
+            el.className = 'partner-cursor';
+            // Initials
+            const initial = data.name ? data.name[0].toUpperCase() : '?';
+            el.innerHTML = `
+                <div class="cursor-avatar pulse">${initial}</div>
+                <div class="cursor-label">${data.name}</div>
+            `;
+            document.body.appendChild(el);
+            partners[data.userId] = el;
+        }
+        const el = partners[data.userId];
+        el.style.transform = `translate(${data.x * width}px, ${data.y * height}px)`;
+        
+        // Update name if changed (rare but possible)
+        if(data.name) el.querySelector('.cursor-label').innerText = data.name;
+    }
+
+    function removePartnerCursor(id) {
+        if(partners[id]) {
+            partners[id].remove();
+            delete partners[id];
+        }
+    }
+
+    // --- Confetti Effect (Simple JS) ---
+    function createConfettiBurst(x, y, count) {
+        const colors = ['#ffb7b2', '#b2dbbf', '#a0c4ff', '#ffdfba'];
+        for(let i=0; i<count; i++) {
+            const el = document.createElement('div');
+            el.className = 'confetti';
+            el.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+            el.style.left = x + 'px';
+            el.style.top = y + 'px';
+            // Random physics
+            const angle = Math.random() * Math.PI * 2;
+            const velocity = 2 + Math.random() * 4;
+            const tx = Math.cos(angle) * 100 * velocity;
+            const ty = Math.sin(angle) * 100 * velocity;
+            
+            el.style.setProperty('--tx', `${tx}px`);
+            el.style.setProperty('--ty', `${ty}px`);
+            
+            // Note: simple CSS animation used in stylesheet, but we randomize transform here if we want more complex physics
+            // For this simple version, rely on the CSS 'fall'
+            el.style.left = (x + (Math.random()*40-20)) + 'px'; 
+            
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 3000);
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vibe Portfolio</title>
+    <meta
+      name="description"
+      content="Vishal Wagh - AI student at Purdue University. Portfolio showcasing education, experience at Cummins, data engineering, and technical projects."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#hero">Skip to main content</a>
+
+    <header class="site-header">
+      <nav class="navbar" aria-label="Main navigation">
+        <div class="navbar__brand">
+          <span class="navbar__logo" aria-hidden="true">&gt;_</span>
+          <div class="navbar__title-group">
+            <span class="navbar__title">AI Portfolio</span>
+            <span class="navbar__subtitle">Vishal Wagh @ Purdue</span>
+          </div>
+        </div>
+        <button
+          class="navbar__toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+        </button>
+        <div class="navbar__right">
+          <ul class="navbar__links">
+            <li><a href="#hero" data-nav="hero">Intro</a></li>
+            <li><a href="#resume" data-nav="resume">Resume</a></li>
+            <li><a href="#projects" data-nav="projects">Projects</a></li>
+            <li><a href="#hobbies" data-nav="hobbies">Hobbies &amp; F1</a></li>
+          </ul>
+          <button
+            class="theme-toggle"
+            type="button"
+            aria-label="Toggle dark mode"
+            id="theme-toggle"
+          >
+            <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+            <span class="theme-toggle__label">Dark</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section id="hero" class="section section--hero" aria-labelledby="hero-title">
+        <div class="section__inner section__inner--hero">
+          <div class="hero__content">
+            <p class="hero__eyebrow">Artificial Intelligence · Data Engineering · ML</p>
+            <h1 id="hero-title" class="hero__title">
+              Hi, I'm <span class="hero__accent">an AI student</span> at Purdue in Indianapolis.
+            </h1>
+            <p class="hero__subtitle">
+              I build ML systems and ETL pipelines with Python, PySpark, and Databricks.
+              Experience at Cummins as IT Intern and Data Engineer via Purdue Data Mine.
+            </p>
+            <p class="hero__summary">
+              Plater International Scholar at John Martinson Honors College. This portfolio
+              highlights my education, work experience, projects, and hobbies like F1 and travel.
+            </p>
+            <div class="hero__actions">
+              <button
+                type="button"
+                class="btn btn--primary"
+                data-scroll-target="#projects"
+              >
+                View AI Projects
+              </button>
+              <button
+                type="button"
+                class="btn btn--ghost"
+                data-scroll-target="#resume"
+              >
+                View Resume
+              </button>
+            </div>
+            <div class="hero__meta">
+              <div class="hero__meta-item">
+                <span class="hero__meta-label">Location</span>
+                <span class="hero__meta-value">Indianapolis, IN</span>
+              </div>
+              <div class="hero__meta-item">
+                <span class="hero__meta-label">Focus</span>
+                <span class="hero__meta-value">AI · Data Engineering · Python · PySpark</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero__visual" aria-hidden="true">
+            <div class="hero-terminal">
+              <div class="hero-terminal__header">
+                <span class="dot dot--red"></span>
+                <span class="dot dot--amber"></span>
+                <span class="dot dot--green"></span>
+                <span class="hero-terminal__title">vibe_portfolio.sh</span>
+              </div>
+              <div class="hero-terminal__body">
+                <p>$ whoami</p>
+                <p class="hero-terminal__line hero-terminal__line--accent">
+                  &rarr; AI student @ Purdue, Data Mine &amp; Cummins. ML, ETL, PySpark.
+                </p>
+                <p>$ interests</p>
+                <p>["ai", "data_engineering", "etl", "pyspark", "f1", "travel"]</p>
+                <p>$ status</p>
+                <p class="hero-terminal__cursor">deploying_portfolio▌</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="resume" class="section" aria-labelledby="resume-title">
+        <div class="section__inner">
+          <header class="section__header">
+            <h2 id="resume-title" class="section__title">Resume</h2>
+            <p class="section__subtitle">
+              A snapshot of my education, experience, and technical skills.
+            </p>
+            <a class="link-pill" href="Vishal_Wagh_Resume.pdf" id="download-resume-link" download="Vishal_Wagh_Resume.pdf">
+              <span>Download CV (PDF)</span>
+            </a>
+          </header>
+          <div class="resume-layout">
+            <div class="resume-timeline" aria-label="Education and experience">
+              <article class="resume-item">
+                <div class="resume-item__header">
+                  <h3 class="resume-item__title">B.S. Artificial Intelligence, Minor in Mathematics</h3>
+                  <span class="resume-item__meta">Purdue University · Aug 2023 – May 2027</span>
+                </div>
+                <div class="resume-item__body">
+                  <p>
+                    Plater International Scholar – John Martinson Honors College. GPA 3.5/4.0.
+                    Coursework in machine learning, data science, NLP, deep learning, and algorithms.
+                  </p>
+                  <ul class="chips">
+                    <li class="chip">Machine Learning</li>
+                    <li class="chip">Data Science</li>
+                    <li class="chip">NLP</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="resume-item">
+                <div class="resume-item__header">
+                  <h3 class="resume-item__title">IT Intern</h3>
+                  <span class="resume-item__meta">Cummins Inc. · May 2025 – Aug 2025</span>
+                </div>
+                <div class="resume-item__body">
+                  <p>
+                    Engineered an ML-based duty cycle classifier to categorize engine usage patterns.
+                    Analyzed large-scale telematics data; collaborated with cross-functional engineering teams.
+                  </p>
+                  <ul class="chips">
+                    <li class="chip">Python</li>
+                    <li class="chip">ML</li>
+                    <li class="chip">Telematics</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="resume-item">
+                <div class="resume-item__header">
+                  <h3 class="resume-item__title">Data Engineer</h3>
+                  <span class="resume-item__meta">Cummins (Data Mine, Purdue) · Aug 2024 – May 2025</span>
+                </div>
+                <div class="resume-item__body">
+                  <p>
+                    Developed ETL pipelines using Databricks and PySpark. Built a filtering tool in Python/SQL
+                    that increased team efficiency by 20%.
+                  </p>
+                  <ul class="chips">
+                    <li class="chip">PySpark</li>
+                    <li class="chip">Databricks</li>
+                    <li class="chip">ETL</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+
+            <aside class="resume-skills" aria-label="Skills">
+              <h3 class="resume-skills__title">Skills</h3>
+              <div class="resume-skills__group">
+                <h4>Languages</h4>
+                <ul class="chips chips--dense">
+                  <li class="chip">Python</li>
+                  <li class="chip">Java</li>
+                  <li class="chip">C++</li>
+                  <li class="chip">R</li>
+                  <li class="chip">SQL</li>
+                </ul>
+              </div>
+              <div class="resume-skills__group">
+                <h4>Data &amp; ML</h4>
+                <ul class="chips chips--dense">
+                  <li class="chip">Pandas</li>
+                  <li class="chip">PySpark</li>
+                  <li class="chip">Databricks</li>
+                  <li class="chip">Scikit-learn</li>
+                </ul>
+              </div>
+              <div class="resume-skills__group">
+                <h4>Tools</h4>
+                <ul class="chips chips--dense">
+                  <li class="chip">ETL</li>
+                  <li class="chip">FastAPI</li>
+                  <li class="chip">MongoDB</li>
+                  <li class="chip">Git &amp; GitHub</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section" aria-labelledby="projects-title">
+        <div class="section__inner">
+          <header class="section__header">
+            <h2 id="projects-title" class="section__title">GitHub Projects</h2>
+            <p class="section__subtitle">
+              Fetched live from GitHub to highlight AI and dynamic programming work.
+            </p>
+            <div class="projects-config">
+              <label class="field">
+                <span class="field__label">GitHub username</span>
+                <input
+                  id="github-username-input"
+                  class="field__input"
+                  type="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  value="Kali7000"
+                />
+              </label>
+              <button type="button" class="btn btn--secondary" id="load-projects-btn">
+                Load Repositories
+              </button>
+            </div>
+            <div class="projects-filters" aria-label="Project filters">
+              <button
+                type="button"
+                class="chip chip--filter chip--filter-active"
+                data-filter="all"
+              >
+                All
+              </button>
+              <button
+                type="button"
+                class="chip chip--filter"
+                data-filter="ai"
+              >
+                AI / ML
+              </button>
+              <button
+                type="button"
+                class="chip chip--filter"
+                data-filter="dp"
+              >
+                Dynamic Programming
+              </button>
+            </div>
+          </header>
+
+          <div id="projects-status" class="status-message" role="status" aria-live="polite">
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+          </div>
+
+          <div
+            id="projects-grid"
+            class="projects-grid"
+            aria-label="GitHub repositories"
+          ></div>
+        </div>
+      </section>
+
+      <section id="hobbies" class="section" aria-labelledby="hobbies-title">
+        <div class="section__inner">
+          <header class="section__header">
+            <h2 id="hobbies-title" class="section__title">Hobbies &amp; F1 Dashboard</h2>
+            <p class="section__subtitle">
+              A quick look at what I do outside of coursework and projects.
+            </p>
+          </header>
+
+          <div class="hobbies-layout">
+            <div class="hobby-list" aria-label="Hobbies">
+              <article class="hobby-card">
+                <h3 class="hobby-card__title">Bouldering &amp; Rock Climbing</h3>
+                <p class="hobby-card__body">
+                  I enjoy problem-solving on the wall, from precise footwork to dynamic moves.
+                  It mirrors how I approach algorithms: small, deliberate improvements that add up.
+                </p>
+              </article>
+              <article class="hobby-card">
+                <h3 class="hobby-card__title">Formula 1</h3>
+                <p class="hobby-card__body">
+                  I follow the F1 season closely, from strategy calls and tire degradation
+                  to qualifying laps that push the limits of physics and engineering.
+                </p>
+              </article>
+              <article class="hobby-card">
+                <h3 class="hobby-card__title">Travel &amp; Miami</h3>
+                <p class="hobby-card__body">
+                  I like planning trips that mix good food, art, and time near the water.
+                  Miami is a favorite target, especially during race weekends.
+                </p>
+              </article>
+            </div>
+
+            <section
+              class="f1-dashboard"
+              aria-labelledby="f1-dashboard-title"
+            >
+              <div class="f1-dashboard__header">
+                <h3 id="f1-dashboard-title" class="f1-dashboard__title">
+                  F1 Season Snapshot
+                </h3>
+                <p class="f1-dashboard__subtitle">
+                  Live data from an F1 API to show the current season calendar.
+                </p>
+              </div>
+
+              <div
+                id="f1-status"
+                class="status-message"
+                role="status"
+                aria-live="polite"
+              >
+                <div class="skeleton-row"></div>
+                <div class="skeleton-row"></div>
+              </div>
+
+              <div
+                id="f1-races"
+                class="f1-grid"
+                aria-label="Current F1 season races"
+              ></div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p class="site-footer__text">
+          Built to showcase AI, dynamic programming, and a bit of F1.
+        </p>
+        <div class="site-footer__links">
+          <a
+            href="https://github.com/Kali7000"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub
+          </a>
+          <a href="https://linkedin.com/in/wagh0/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="mailto:vwagh@purdue.edu">Email</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
+

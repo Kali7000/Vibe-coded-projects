@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Us - Shared Canvas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="login-overlay">
+        <div class="login-box">
+            <h1>Us.</h1>
+            <p>A shared space for two.</p>
+            <input type="text" id="nickname" placeholder="Your Name" maxlength="12">
+            <button id="join-btn">Join Room</button>
+        </div>
+    </div>
+
+    <div id="app">
+        <div class="toolbar">
+            <div class="branding">Us.</div>
+            <div class="separator"></div>
+            <div class="color-btn active" data-color="#4a4a4a" style="background:#4a4a4a"></div>
+            <div class="color-btn" data-color="#ff6b6b" style="background:#ff6b6b"></div>
+            <div class="color-btn" data-color="#4ecdc4" style="background:#4ecdc4"></div>
+            <div class="separator"></div>
+            <button id="undo-btn">Undo</button>
+            <button id="clear-btn">Clear</button>
+            <button id="save-btn">Snapshot</button>
+        </div>
+
+        <div id="presence-list"></div>
+
+        <canvas id="canvas"></canvas>
+    </div>
+
+    <script src="client.js"></script>
+</body>
+</html>

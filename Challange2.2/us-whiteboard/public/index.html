@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Us. | Shared Space</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    <div id="welcome-modal">
+        <div class="modal-card">
+            <h1 class="logo">Us.</h1>
+            <p>Welcome to our space.</p>
+            <input type="text" id="nickname-input" placeholder="Enter your name" maxlength="10">
+            <button id="join-btn">Begin</button>
+        </div>
+    </div>
+
+    <div id="app">
+        
+        <div id="presence-bar"></div>
+
+        <div class="toolbar">
+            
+            <div class="brush-group">
+                <button class="size-btn active" data-size="2" title="Thin">
+                    <div class="dot" style="width:4px; height:4px;"></div>
+                </button>
+                <button class="size-btn" data-size="8" title="Bold">
+                    <div class="dot" style="width:8px; height:8px;"></div>
+                </button>
+                <button class="size-btn" data-size="16" title="Mark">
+                    <div class="dot" style="width:12px; height:12px;"></div>
+                </button>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="palette-group">
+                <div class="color-btn active" data-color="#2c3e50" style="background:#2c3e50"></div>
+                <div class="color-btn" data-color="#e17055" style="background:#e17055"></div>
+                <div class="color-btn" data-color="#00cec9" style="background:#00cec9"></div>
+                <div class="color-btn" data-color="#fdcb6e" style="background:#fdcb6e"></div>
+                <div class="color-btn" data-color="#6c5ce7" style="background:#6c5ce7"></div>
+                <label class="color-btn rainbow" title="More Colors">
+                    <input type="color" id="native-picker">
+                    <div class="rainbow-gradient"></div>
+                </label>
+            </div>
+
+            <div class="divider"></div>
+
+            <button class="icon-btn" id="undo-btn" title="Undo">↺</button>
+            <button class="icon-btn" id="clear-btn" title="Clear">✖</button>
+            <button class="icon-btn" id="save-btn" title="Save">⬇</button>
+        </div>
+
+        <canvas id="canvas"></canvas>
+    </div>
+
+    <script src="client.js"></script>
+</body>
+</html>
